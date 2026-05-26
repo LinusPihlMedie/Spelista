@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Playlist Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <nav class="nav">
+      <button class="nav-btn active" data-view="playlists">All Playlists</button>
+      <button class="nav-btn" data-view="create">New Playlist</button>
+    </nav>
+    <div class="sidebar-footer">
+      <span id="playlist-count">0 playlists</span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="view" id="view-playlists">
+      <header class="view-header">
+        <h1>Your Playlists</h1>
+        <input type="text" id="search-input" placeholder="Search playlists, artists, songs..." />
+      </header>
+      <div id="playlist-grid" class="playlist-grid"></div>
+      <p id="empty-state" class="empty-state" style="display:none;">No playlists yet. Create your first one!</p>
+    </section>
+
+    <section class="view hidden" id="view-create">
+      <header class="view-header">
+        <h1 id="form-title">Create Playlist</h1>
+      </header>
+      <div class="form-card">
+        <input type="text" id="playlist-name" placeholder="Playlist name..." />
+        <div class="genre-picker">
+          <label>Genre</label>
+          <div class="genre-chips" id="genre-chips"></div>
+          <input type="text" id="custom-genre" placeholder="Or type a custom genre..." />
+        </div>
+
+        <div class="song-adder">
+          <label>Add Songs</label>
+          <div class="song-inputs">
+            <input type="text" id="song-artist" placeholder="Artist" />
+            <input type="text" id="song-title" placeholder="Song title" />
+            <button id="add-song-btn">Add</button>
+          </div>
+        </div>
+
+        <div id="song-list" class="song-list"></div>
+
+        <div class="form-actions">
+          <button id="save-btn" class="btn-primary">Save Playlist</button>
+          <button id="cancel-btn" class="btn-ghost">Cancel</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="view hidden" id="view-detail">
+      <header class="view-header">
+        <button id="back-btn" class="back-btn">&#8592; Back</button>
+        <div class="detail-title-row">
+          <div>
+            <h1 id="detail-name"></h1>
+            <span id="detail-genre" class="genre-badge"></span>
+          </div>
+          <div class="detail-actions">
+            <button id="edit-btn" class="btn-ghost">Edit</button>
+            <button id="delete-btn" class="btn-danger">Delete</button>
+          </div>
+        </div>
+      </header>
+      <div id="detail-content"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
