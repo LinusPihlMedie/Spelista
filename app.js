@@ -5,6 +5,8 @@ let playlists = [];
 let editingId = null;
 let pendingSongs = [];
 let selectedGenre = '';
+let activeGenreFilter = '';
+let isSortedAZ = false;
 
 function loadPlaylists() {
   try {
@@ -37,26 +39,69 @@ function updateSidebarCount() {
     playlists.length + ' playlist' + (playlists.length !== 1 ? 's' : '');
 }
 
+function sortPlaylistsByName() {
+  isSortedAZ = !isSortedAZ;
+  document.getElementById('sort-btn').textContent = isSortedAZ ? 'Sort Z–A' : 'Sort A–Z';
+  renderPlaylists(document.getElementById('search-input').value);
+}
+
+function filterByGenre(genre) {
+  activeGenreFilter = activeGenreFilter === genre ? '' : genre;
+
+  document.querySelectorAll('.genre-filter-chip').forEach(chip => {
+    chip.classList.toggle('active', chip.dataset.genre === activeGenreFilter);
+  });
+
+  renderPlaylists(document.getElementById('search-input').value);
+}
+
+function renderGenreFilterBar() {
+  const bar = document.getElementById('genre-filter-bar');
+  bar.innerHTML = '';
+
+  const usedGenres = [...new Set(playlists.map(p => p.genre).filter(Boolean))].sort();
+
+  usedGenres.forEach(g => {
+    const chip = document.createElement('button');
+    chip.className = 'genre-filter-chip' + (activeGenreFilter === g ? ' active' : '');
+    chip.textContent = g;
+    chip.dataset.genre = g;
+    chip.addEventListener('click', () => filterByGenre(g));
+    bar.appendChild(chip);
+  });
+}
+
 function renderPlaylists(filter) {
   const grid = document.getElementById('playlist-grid');
   const empty = document.getElementById('empty-state');
 
   const query = (filter || '').toLowerCase().trim();
-  const list = query
-    ? playlists.filter(p => {
-        if (p.name.toLowerCase().includes(query)) return true;
-        if (p.genre.toLowerCase().includes(query)) return true;
-        return p.songs.some(s =>
-          s.title.toLowerCase().includes(query) || s.artist.toLowerCase().includes(query)
-        );
-      })
-    : playlists;
+
+  let list = activeGenreFilter
+    ? playlists.filter(p => p.genre === activeGenreFilter)
+    : [...playlists];
+
+  if (query) {
+    list = list.filter(p => {
+      if (p.name.toLowerCase().includes(query)) return true;
+      if (p.genre.toLowerCase().includes(query)) return true;
+      return p.songs.some(s =>
+        s.title.toLowerCase().includes(query) || s.artist.toLowerCase().includes(query)
+      );
+    });
+  }
+
+  if (isSortedAZ) {
+    list.sort((a, b) => a.name.localeCompare(b.name));
+  } else {
+    list.sort((a, b) => b.name.localeCompare(a.name));
+  }
 
   grid.innerHTML = '';
 
   if (list.length === 0) {
     empty.style.display = 'block';
-    empty.textContent = query ? 'No results found.' : 'No playlists yet. Create your first one!';
+    empty.textContent = query || activeGenreFilter ? 'No results found.' : 'No playlists yet. Create your first one!';
     return;
   }
 
@@ -139,6 +184,7 @@ function deletePlaylist(id) {
   playlists = playlists.filter(p => p.id !== id);
   savePlaylists();
   updateSidebarCount();
+  renderGenreFilterBar();
   renderPlaylists(document.getElementById('search-input').value);
   showView('playlists');
 }
@@ -253,16 +299,9 @@ function savePlaylist() {
 
   savePlaylists();
   updateSidebarCount();
+  renderGenreFilterBar();
   renderPlaylists(document.getElementById('search-input').value);
   showView('playlists');
-}
-
-function sortPlaylistsByName() {
-  // TODO: implement sorting
-}
-
-function filterByGenre(genre) {
-  // TODO: filter the playlist grid by genre
 }
 
 document.querySelector('[data-view="playlists"]').addEventListener('click', () => {
@@ -270,6 +309,8 @@ document.querySelector('[data-view="playlists"]').addEventListener('click', () =
 });
 
 document.querySelector('[data-view="create"]').addEventListener('click', openCreate);
+
+document.getElementById('sort-btn').addEventListener('click', sortPlaylistsByName);
 
 document.getElementById('add-song-btn').addEventListener('click', addSong);
 
@@ -293,4 +334,5 @@ document.getElementById('search-input').addEventListener('input', e => {
 
 loadPlaylists();
 updateSidebarCount();
+renderGenreFilterBar();
 renderPlaylists();

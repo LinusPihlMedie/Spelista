@@ -42,25 +42,6 @@ body {
   bottom: 0;
 }
 
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 2.5rem;
-}
-
-.logo-icon {
-  color: var(--accent);
-  font-size: 20px;
-}
-
-.logo-text {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 24px;
-  letter-spacing: 0.1em;
-  color: var(--text);
-}
-
 .nav {
   display: flex;
   flex-direction: column;
@@ -433,3 +414,38 @@ body {
   font-size: 14px;
   padding: 1rem 0;
 }
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.toolbar #search-input {
+  flex: 1;
+  max-width: 420px;
+}
+
+.genre-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.genre-filter-chip {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 5px 14px;
+  border-radius: 40px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.genre-filter-chip:hover { border-color: var(--accent); color: var(--accent); }
+.genre-filter-chip.active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); font-weight: 500; }

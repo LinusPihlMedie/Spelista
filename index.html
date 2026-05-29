@@ -21,7 +21,11 @@
     <section class="view" id="view-playlists">
       <header class="view-header">
         <h1>Your Playlists</h1>
-        <input type="text" id="search-input" placeholder="Search playlists, artists, songs..." />
+        <div class="toolbar">
+          <input type="text" id="search-input" placeholder="Search playlists, artists, songs..." />
+          <button id="sort-btn" class="btn-ghost">Sort A–Z</button>
+        </div>
+        <div class="genre-filter-bar" id="genre-filter-bar"></div>
       </header>
       <div id="playlist-grid" class="playlist-grid"></div>
       <p id="empty-state" class="empty-state" style="display:none;">No playlists yet. Create your first one!</p>
