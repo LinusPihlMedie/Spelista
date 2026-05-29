@@ -12,9 +12,7 @@
       <button class="nav-btn active" data-view="playlists">All Playlists</button>
       <button class="nav-btn" data-view="create">New Playlist</button>
     </nav>
-    <div class="sidebar-footer">
-      <span id="playlist-count">0 playlists</span>
-    </div>
+    <span id="playlist-count" class="sidebar-footer">0 playlists</span>
   </aside>
 
   <main class="main">
@@ -28,7 +26,7 @@
         <div class="genre-filter-bar" id="genre-filter-bar"></div>
       </header>
       <div id="playlist-grid" class="playlist-grid"></div>
-      <p id="empty-state" class="empty-state" style="display:none;">No playlists yet. Create your first one!</p>
+      <p id="empty-state" class="empty-state" style="display:none;"></p>
     </section>
 
     <section class="view hidden" id="view-create">
@@ -42,7 +40,6 @@
           <div class="genre-chips" id="genre-chips"></div>
           <input type="text" id="custom-genre" placeholder="Or type a custom genre..." />
         </div>
-
         <div class="song-adder">
           <label>Add Songs</label>
           <div class="song-inputs">
@@ -51,9 +48,7 @@
             <button id="add-song-btn">Add</button>
           </div>
         </div>
-
         <div id="song-list" class="song-list"></div>
-
         <div class="form-actions">
           <button id="save-btn" class="btn-primary">Save Playlist</button>
           <button id="cancel-btn" class="btn-ghost">Cancel</button>
@@ -63,7 +58,7 @@
 
     <section class="view hidden" id="view-detail">
       <header class="view-header">
-        <button id="back-btn" class="back-btn">&#8592; Back</button>
+        <button id="back-btn" class="back-btn">&larr; Back</button>
         <div class="detail-title-row">
           <div>
             <h1 id="detail-name"></h1>
